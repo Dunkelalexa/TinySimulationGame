@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Creature
   prefab: {fileID: 0}
   moveSpeed: 3
-  wanderRadius: 10
+  wanderRadius: 8
   wanderInterval: 3
   maxHunger: 0
   hungerIncreasePerSecond: 2
@@ -31,8 +31,8 @@ MonoBehaviour:
   threatDetecionRadius: 10
   eatDistance: 1.2
   fleeDistance: 12
-  idleTint: {r: 1, g: 1, b: 1, a: 1}
-  seekTint: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  idleTint: {r: 0, g: 0.72122526, b: 1, a: 1}
+  seekTint: {r: 0.13290563, g: 0.9528302, b: 0, a: 1}
   fleeTint: {r: 1, g: 0, b: 0, a: 1}
   sizeIncreasePerFood: 0.2
   maxVisualScale: 3

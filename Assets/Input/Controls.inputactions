@@ -1,0 +1,95 @@
+{
+    "version": 1,
+    "name": "Controls",
+    "maps": [
+        {
+            "name": "Simulation",
+            "id": "2d85ccaa-6918-4df4-9db8-136b226818d6",
+            "actions": [
+                {
+                    "name": "Point",
+                    "type": "Value",
+                    "id": "d075cfc2-427c-4df7-b50a-0a36cddcb2a0",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "SpawnBoinkiBoing",
+                    "type": "Button",
+                    "id": "5bb00441-465a-41cd-b9fb-03ef19b34cde",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SpawnBoinkiVeggies",
+                    "type": "Button",
+                    "id": "c6772c2d-d007-432c-abbd-f1e01bc2ba03",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SpawnBoinkiProtein",
+                    "type": "Button",
+                    "id": "7735f0fd-0f13-41d7-9c38-c3884833f1b2",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "9c4b0a25-0b61-407c-ab4f-6138a2141afd",
+                    "path": "<Pointer>/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Point",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4d498f96-be04-4979-b349-a0e369c090db",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SpawnBoinkiBoing",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "cdf69f3e-a35d-44c2-8d85-b0097b9669f4",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SpawnBoinkiVeggies",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9e357fc6-2da9-4030-acb9-3eb1911432f4",
+                    "path": "<Mouse>/middleButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SpawnBoinkiProtein",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

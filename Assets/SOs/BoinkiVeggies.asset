@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e4991468219a9048b9129be62e6ffbb, type: 3}
+  m_Name: BoinkiVeggies
+  m_EditorClassIdentifier: Assembly-CSharp::FoodType
+  displayName: Food
+  prefab: {fileID: 6439367656761104913, guid: 8da349f717ea2ee44843d91819fc1cc8, type: 3}
+  color: {r: 0.61311644, g: 1, b: 0.5896226, a: 0}
+  sizeGain: 0.05
+  speedChange: 1
+  strength: 0

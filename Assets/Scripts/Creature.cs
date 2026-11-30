@@ -17,7 +17,10 @@ public class Creature : MonoBehaviour
 
     [SerializeField] private CreatureSpecies species;
 
+
     public float hunger = 0f;
+    public float strength = 0f;
+    public float flee = 0f;
 
     //Internal State
     private float _currentVisualScale = 1f;
@@ -32,6 +35,8 @@ public class Creature : MonoBehaviour
     private Transform currentThreatTarget;
 
     private Renderer bodyRenderer;
+
+    private float currentSpeed;
 
     //properties
     public CreatureSpecies Species => species;
@@ -48,6 +53,7 @@ public class Creature : MonoBehaviour
 
     private void Start()
     {
+        currentSpeed = species.MoveSpeed;
         _agent.speed = species.MoveSpeed;   //telling what the speed will be
 
         _currentVisualScale = 1f;
@@ -182,13 +188,15 @@ public class Creature : MonoBehaviour
     private void EatFood(GameObject food)
     {
         hunger = species.HungerWhenFull;
-        //TODO: Food eating Events
+        FoodType foodType = food.GetComponent<Food>().foodType;
 
         Destroy(food);
         currentFoodTarget = null;
 
-        _currentVisualScale = Mathf.Min(species.MaxVisualScale, _currentVisualScale + species.SizeIncreasePerFood);
+        _currentVisualScale = Mathf.Min(species.MaxVisualScale, _currentVisualScale + foodType.sizeGain);
         transform.localScale = Vector3.one * _currentVisualScale;
+        currentSpeed = Mathf.Max(1.5f, currentSpeed + foodType.speedChange);     //minimun speed will be 1.5 so the creature wont be too slow
+        strength += foodType.strength;
 
         if (hunger >= species.HungerTresholdToSeekFood) ChangeState(State.SeekFood);
         else ChangeState(State.IdleWander);
@@ -233,7 +241,7 @@ public class Creature : MonoBehaviour
 
         if (NavMesh.SamplePosition(target, out NavMeshHit hit, species.WanderRadius, NavMesh.AllAreas))  //is checking if the point(target)touch the navmesh
         {
-            _agent.speed = species.MoveSpeed;
+            _agent.speed = currentSpeed;
             _agent.SetDestination(hit.position);
         }
     }

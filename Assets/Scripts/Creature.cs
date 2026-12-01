@@ -1,12 +1,9 @@
-using System;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.Events;
-using UnityEngine.XR;
 
 [RequireComponent(typeof(NavMeshAgent))]
 
-public class Creature : MonoBehaviour
+public class Creature : MonoBehaviour, IEdible
 {
     public enum State
     {
@@ -20,8 +17,7 @@ public class Creature : MonoBehaviour
 
     public float hunger = 0f;
     public float strength = 0f;
-    public float flee = 0f;
-
+    
     //Internal State
     private float _currentVisualScale = 1f;
 
@@ -37,6 +33,7 @@ public class Creature : MonoBehaviour
     private Renderer bodyRenderer;
 
     private float currentSpeed;
+    private bool eaten;
 
     //properties
     public CreatureSpecies Species => species;
@@ -44,6 +41,9 @@ public class Creature : MonoBehaviour
     public bool HasReachedDestination => !_agent.pathPending && _agent.remainingDistance < 0.5f;
     public State CurrentState => currentState;  
     public float Hunger => hunger;
+    public Vector3 Position => transform.position;
+    public bool IsAvailable => !eaten;
+
 
     private void Awake()
     {
@@ -266,6 +266,14 @@ public class Creature : MonoBehaviour
                 ApplyTint(species.FleeTint);
                 break;
         }
+    }
+    public float Consume()
+    {
+        if (eaten) return 0f;
+
+        eaten = true;
+        Destroy(gameObject);
+        return strength;
     }
 
     public void ApplyTint(Color tint)

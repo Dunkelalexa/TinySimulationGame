@@ -18,21 +18,21 @@ MonoBehaviour:
   wanderRadius: 8
   wanderInterval: 3
   maxHunger: 0
-  hungerIncreasePerSecond: 2
-  hungerTresholdToSeekFood: 40
-  hungerWhenFull: 5
+  hungerIncreasePerSecond: 5
+  hungerTresholdToSeekFood: 10
+  hungerWhenFull: 0
   foodLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   threatLayer:
     serializedVersion: 2
     m_Bits: 0
-  foodDetecionRadius: 15
+  foodDetecionRadius: 6
   threatDetecionRadius: 10
-  eatDistance: 1.2
+  eatDistance: 3
   fleeDistance: 12
-  idleTint: {r: 0, g: 0.72122526, b: 1, a: 1}
-  seekTint: {r: 0.13290563, g: 0.9528302, b: 0, a: 1}
-  fleeTint: {r: 1, g: 0, b: 0, a: 1}
+  idleTint: {r: 1, g: 0.9529412, b: 0.8235294, a: 1}
+  seekTint: {r: 0.5411765, g: 0.89411765, b: 0.61960787, a: 1}
+  fleeTint: {r: 0.9254902, g: 0.5019608, b: 0.5921569, a: 1}
   sizeIncreasePerFood: 0.2
   maxVisualScale: 3

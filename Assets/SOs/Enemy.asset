@@ -15,8 +15,10 @@ MonoBehaviour:
   displayName: Enemy
   moveSpeed: 3.5
   strength: 3
-  detectionRadius: 6
+  detectionRadius: 8
   eatDistance: 2
+  wanderRadius: 3
+  wanderInterval: 3
   targetLayer:
     serializedVersion: 2
     m_Bits: 128

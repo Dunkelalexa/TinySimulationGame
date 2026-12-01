@@ -1,10 +1,9 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 
 
-[RequireComponent(typeof(NavMeshAgent))]
-
-public class Enemy : MonoBehaviour, IEdible
+public class Enemy : Character          //inheritance
 {
     public enum State
     {
@@ -14,26 +13,17 @@ public class Enemy : MonoBehaviour, IEdible
 
     [SerializeField] private EnemyType type;
 
-    private NavMeshAgent _agent;
-    private Renderer bodyRenderer;
     private State currentState = State.Idle;
     private Transform currentTarget;
-
-    private bool eaten;
-
+    private float wanderTime;
+    private Vector3 startPosition;          //where the enemy starts
     public EnemyType Type => type;
     public State CurrentState => currentState;
-    public Vector3 Position => transform.position;
-    public bool IsAvailable => !eaten;
-
-    private void Awake()
-    {
-        _agent = GetComponent<NavMeshAgent>();
-        bodyRenderer = GetComponent<Renderer>();
-    }
+    public override float Strength => type.Strength;
 
     private void Start()
     {
+        startPosition = transform.position;
         _agent.speed = type.MoveSpeed;
         ApplyTint(type.IdleTint);
 
@@ -67,11 +57,30 @@ public class Enemy : MonoBehaviour, IEdible
         switch (currentState)
         {
             case State.Idle:
+                HandleIdle();
                 break;
             case State.Fight:
                 HandleFight();
                 break;
         }
+    }
+
+    private void HandleIdle()
+    {
+        if (Time.time >= wanderTime || (!_agent.pathPending && _agent.remainingDistance < 0.5f))            //patrols around its starting point
+            PickNewWanderDestination();
+    }
+
+    private void PickNewWanderDestination()
+    {
+        wanderTime = Time.time + type.WanderInterval;
+
+        Vector3 randomDir = UnityEngine.Random.insideUnitSphere * type.WanderRadius;     //random point inside a sphere
+        randomDir.y = 0f;
+        Vector3 target = startPosition + randomDir;                         //around its start, so it stays in the center
+
+        if (NavMesh.SamplePosition(target, out NavMeshHit hit, 2f, NavMesh.AllAreas))
+            _agent.SetDestination(hit.position);
     }
 
     private void HandleFight()
@@ -85,12 +94,8 @@ public class Enemy : MonoBehaviour, IEdible
         if (NavMesh.SamplePosition(currentTarget.position, out NavMeshHit hit, 2f, NavMesh.AllAreas))
             _agent.SetDestination(hit.position);
 
-        Vector3 a = transform.position;
-        Vector3 b = currentTarget.position;
-        a.y = 0f;                                   
-        b.y = 0f;
-
-        if (Vector3.Distance(a, b) <= type.EatDistance)
+        float dist = Vector3.Distance(transform.position, currentTarget.position);
+        if (dist <= type.EatDistance)
             ResolveFight();
 
     }
@@ -100,8 +105,8 @@ public class Enemy : MonoBehaviour, IEdible
         Creature creature = currentTarget.GetComponent<Creature>();
         if (creature == null || !creature.IsAvailable || !IsAvailable) return;
 
-        IEdible loser;                                  //it can be eaten 
-        if (creature.strength >= type.Strength)
+        IEdible loser;                                  //it can be eaten is IEdible
+        if (creature.Strength >= type.Strength)
         {
             loser = this;                               // if the creature is stronger the enemy gets eaten
             GameManager.Instance.WinGame();
@@ -109,7 +114,7 @@ public class Enemy : MonoBehaviour, IEdible
         else
         {
             loser = creature;                           // if the enemy is stronger the creature gets eaten
-            GameManager.Instance.GameOver();
+            GameManager.Instance.GameOver(); 
         }
 
         loser.Consume();
@@ -132,24 +137,7 @@ public class Enemy : MonoBehaviour, IEdible
                 break;
         }
     }
-    public float Consume()
-    {
-        if (eaten) return 0f;
-
-        eaten = true;
-        Destroy(gameObject);
-        return type.Strength;
-    }
-
-    private void ApplyTint(Color tint)
-    {
-        Material mat = bodyRenderer.material;
-        Color final = tint;
-        final.a = 1f;
-        mat.color = final;
-
-    }
-
+    
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;

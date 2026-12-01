@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FoodType
   displayName: Food
   prefab: {fileID: 6439367656761104913, guid: 8da349f717ea2ee44843d91819fc1cc8, type: 3}
-  color: {r: 0.61311644, g: 1, b: 0.5896226, a: 0}
+  color: {r: 0.37542588, g: 0.754717, b: 0.35243857, a: 0}
   sizeGain: 0.05
   speedChange: 1
   strength: 0

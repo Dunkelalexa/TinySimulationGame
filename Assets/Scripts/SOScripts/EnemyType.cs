@@ -14,6 +14,8 @@ public class EnemyType : ScriptableObject
     [Header("Perception")]
     [SerializeField] private float detectionRadius = 6f;
     [SerializeField] private float eatDistance = 2f;
+    [SerializeField] private float wanderRadius = 3f;
+    [SerializeField] private float wanderInterval = 3f;
     [SerializeField] private LayerMask targetLayer;
 
 
@@ -28,6 +30,9 @@ public class EnemyType : ScriptableObject
     public float Strength => strength;
     public float DetectionRadius => detectionRadius;
     public float EatDistance => eatDistance;
+    public float WanderRadius => wanderRadius;
+    public float WanderInterval => wanderInterval;
+
     public LayerMask TargetLayer => targetLayer;
     public Color IdleTint => idleTint;
     public Color FightTint => fightTint;

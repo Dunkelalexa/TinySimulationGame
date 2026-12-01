@@ -18,7 +18,7 @@ MonoBehaviour:
   wanderRadius: 8
   wanderInterval: 3
   maxHunger: 0
-  hungerIncreasePerSecond: 5
+  hungerIncreasePerSecond: 10
   hungerTresholdToSeekFood: 10
   hungerWhenFull: 0
   foodLayer:
@@ -27,7 +27,7 @@ MonoBehaviour:
   threatLayer:
     serializedVersion: 2
     m_Bits: 0
-  foodDetecionRadius: 6
+  foodDetecionRadius: 10
   threatDetecionRadius: 10
   eatDistance: 3
   fleeDistance: 12

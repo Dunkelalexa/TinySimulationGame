@@ -1,9 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-[RequireComponent(typeof(NavMeshAgent))]
-
-public class Creature : MonoBehaviour, IEdible
+public class Creature : Character    //inheritance
 {
     public enum State
     {
@@ -13,45 +11,29 @@ public class Creature : MonoBehaviour, IEdible
     }
 
     [SerializeField] private CreatureSpecies species;
+    [SerializeField] private float strength = 0f;
 
 
     public float hunger = 0f;
-    public float strength = 0f;
-    
+       
     //Internal State
-    private float _currentVisualScale = 1f;
-
-    private NavMeshAgent _agent;
+    private float _currentVisualScale = 1f;   
     private State currentState = State.IdleWander;
-
-    private Color baseColor = Color.white;
-
     private float nextWanderTime;
     private Transform currentFoodTarget;
     private Transform currentThreatTarget;
-
-    private Renderer bodyRenderer;
-
     private float currentSpeed;
-    private bool eaten;
-
+    
     //properties
     public CreatureSpecies Species => species;
     public bool IsHungry => hunger >= species.HungerTresholdToSeekFood;
     public bool HasReachedDestination => !_agent.pathPending && _agent.remainingDistance < 0.5f;
-    public State CurrentState => currentState;  
+    public State CurrentState => currentState;
+    public override float Strength => strength;     //the strength increases when eats boinkiprotein
     public float Hunger => hunger;
-    public Vector3 Position => transform.position;
-    public bool IsAvailable => !eaten;
 
 
-    private void Awake()
-    {
-        _agent = GetComponent<NavMeshAgent>();
-        bodyRenderer = GetComponent<Renderer>();
-    }
-
-    private void Start()
+     private void Start()
     {
         currentSpeed = species.MoveSpeed;
         _agent.speed = species.MoveSpeed;   //telling what the speed will be
@@ -188,14 +170,14 @@ public class Creature : MonoBehaviour, IEdible
     private void EatFood(GameObject food)
     {
         hunger = species.HungerWhenFull;
-        FoodType foodType = food.GetComponent<Food>().foodType;
+        FoodType foodType = food.GetComponent<Food>().foodType;                
 
         Destroy(food);
         currentFoodTarget = null;
 
-        _currentVisualScale = Mathf.Min(species.MaxVisualScale, _currentVisualScale + foodType.sizeGain);
+        _currentVisualScale = Mathf.Min(species.MaxVisualScale, _currentVisualScale + foodType.sizeGain);            //type of food affects the creature
         transform.localScale = Vector3.one * _currentVisualScale;
-        currentSpeed = Mathf.Max(1.5f, currentSpeed + foodType.speedChange);     //minimun speed will be 1.5 so the creature wont be too slow
+        currentSpeed = Mathf.Max(1.5f, currentSpeed + foodType.speedChange);                                           //minimun speed will be 1.5 so the creature wont be too slow
         strength += foodType.strength;
 
         if (hunger >= species.HungerTresholdToSeekFood) ChangeState(State.SeekFood);
@@ -230,7 +212,7 @@ public class Creature : MonoBehaviour, IEdible
 
         Vector3 randomDir = UnityEngine.Random.insideUnitSphere * species.WanderRadius;             //asking for a random point in the sphere
         randomDir.y = 0f;
-        Vector3 target = transform.position + randomDir;                                    //this the endpoint
+        Vector3 target = transform.position + randomDir;                                            //this the endpoint
 
         SetDestinationOnNavMesh(target);
     }
@@ -239,7 +221,7 @@ public class Creature : MonoBehaviour, IEdible
     {
         if (!_agent.enabled) return;
 
-        if (NavMesh.SamplePosition(target, out NavMeshHit hit, species.WanderRadius, NavMesh.AllAreas))  //is checking if the point(target)touch the navmesh
+        if (NavMesh.SamplePosition(target, out NavMeshHit hit, species.WanderRadius, NavMesh.AllAreas))  //is checking if the point(target)touches the navmesh
         {
             _agent.speed = currentSpeed;
             _agent.SetDestination(hit.position);
@@ -247,7 +229,7 @@ public class Creature : MonoBehaviour, IEdible
     }
 
 
-    private void ChangeState(State newState)            //changed the name of IdleWander to newState
+    private void ChangeState(State newState)                                                            //change the name of IdleWander to newState
     {
         if (currentState == newState) return;
 
@@ -267,24 +249,7 @@ public class Creature : MonoBehaviour, IEdible
                 break;
         }
     }
-    public float Consume()
-    {
-        if (eaten) return 0f;
-
-        eaten = true;
-        Destroy(gameObject);
-        return strength;
-    }
-
-    public void ApplyTint(Color tint)
-    {
-        Material mat = bodyRenderer.material;
-        Color final = baseColor * tint;
-        final.a = 1f;
-        mat.color = final;
-    }
-
-    private void OnDrawGizmosSelected()
+   private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(transform.position, species.FoodDetecionRadius);

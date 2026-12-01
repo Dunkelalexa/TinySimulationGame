@@ -15,8 +15,8 @@ public abstract class ClickSpawner : MonoBehaviour
 
     protected virtual void OnEnable()
     {
-        spawnAction.action.Enable();
-        pointAction.action.Enable();
+        spawnAction.action.Enable();            //the click
+        pointAction.action.Enable();            //mouse position
     }
 
     protected virtual void Update()
@@ -36,7 +36,7 @@ public abstract class ClickSpawner : MonoBehaviour
     }
 
 
-    protected bool TryGetPointerGroundHit(out RaycastHit hit)
+    protected bool TryGetPointerGroundHit(out RaycastHit hit)           //raycast from the mouse to the ground
     {
         Camera cam = Camera.main;
         if (cam == null)
@@ -48,5 +48,5 @@ public abstract class ClickSpawner : MonoBehaviour
         return Physics.Raycast(ray, out hit, maxRayDistance, groundMask);
 
     }
-    protected abstract void spawn(Vector3 point);
+    protected abstract void spawn(Vector3 point);                       //it can be whatever the subclass decides
 }

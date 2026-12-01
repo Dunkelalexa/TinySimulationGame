@@ -4,7 +4,7 @@
 
 GitHub Repo: https://github.com/Dunkelalexa/TinySimulationGame.git
 
-By: PG30
+By: PG30AlexandraP
 
 
 
